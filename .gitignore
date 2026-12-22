@@ -1,0 +1,12 @@
+# Local contact form inbox (contains user-submitted messages)
+server/inbox.jsonl
+
+# Node
+node_modules/
+
+# Workspace internals — not part of the deliverable
+.cache/
+.config/
+.npm/
+.skills/
+uploads/

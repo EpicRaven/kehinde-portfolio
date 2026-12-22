@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Kehinde Ogunrotimi — AI Platform Engineer">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070a12"/>
+      <stop offset="0.6" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#111430"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c084fc" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1010" cy="120" r="330" fill="url(#glow2)"/>
+  <circle cx="140" cy="560" r="300" fill="url(#glow)"/>
+  <g font-family="Segoe UI, Inter, system-ui, -apple-system, Arial, sans-serif">
+    <text x="90" y="205" fill="#7f8aa3" font-size="26" letter-spacing="6">AI PLATFORM ENGINEER</text>
+    <text x="90" y="310" fill="#f2f6ff" font-size="82" font-weight="700">Kehinde Ogunrotimi</text>
+    <text x="90" y="378" fill="url(#accent)" font-size="34" font-weight="600">I build ML systems and the platforms that run them.</text>
+    <text x="90" y="470" fill="#98a3b9" font-size="26">MLOps · LLM infrastructure · Reliability · FastAPI · PostgreSQL · Kubernetes</text>
+    <rect x="90" y="520" width="240" height="3" rx="1.5" fill="url(#accent)"/>
+    <text x="90" y="575" fill="#7f8aa3" font-size="24">github.com/EpicRaven</text>
+  </g>
+</svg>
