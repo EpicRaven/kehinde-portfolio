@@ -62,19 +62,30 @@
   ],
   "projects": [
     {
-      "name": "kenv",
+      "name": "V-Pie",
       "featured": true,
-      "status": "Active · 2026",
+      "status": "Currently building",
+      "tagline": "A multi-agent platform where an orchestrator and specialist agents build software together",
+      "description": "An AI squad platform where an orchestrator plans work and hands it to specialist agents that share a workspace, split tasks and ship as a team — with handoffs, live progress, per-task budgets and an audit log.",
+      "highlights": [
+        "Orchestrator plans work and hands it to specialist agents",
+        "Shared workspace with handoffs, live progress and stop/restart",
+        "Allow / Ask / Block policies, sandboxed commands and secret scanning",
+        "Per-task budgets and audit logs"
+      ],
+      "tech": ["Python", "FastAPI", "Docker", "MLflow", "DVC"],
+      "links": [
+        { "href": "https://github.com/EpicRaven", "label": "View on GitHub", "icon": "github", "primary": true }
+      ]
+    },
+    {
+      "name": "kenv",
+      "featured": false,
       "tagline": "Runs local projects on disposable Kaggle CPU/GPU kernels",
       "description": "A command-line tool that runs local projects on disposable Kaggle CPU/GPU kernels, syncs results and deletes each kernel afterwards.",
-      "highlights": [
-        "Disposable remote CPU/GPU compute on demand",
-        "Experiment versioning and secret scanning",
-        "Local dashboard plus Ollama model serving"
-      ],
       "tech": ["Python", "React", "Kaggle", "Ollama"],
       "links": [
-        { "href": "https://github.com/EpicRaven/kenv", "label": "View on GitHub", "icon": "github", "primary": true }
+        { "href": "https://github.com/EpicRaven/kenv", "label": "Code", "icon": "github" }
       ]
     },
     {
@@ -84,7 +95,7 @@
       "description": "A synthetic data generator using CTGAN, TVAE and Gaussian Copula models, with quality, leakage and privacy checks.",
       "tech": ["Python", "SDV", "Streamlit"],
       "links": [
-        { "href": "https://github.com/EpicRaven", "label": "Code", "icon": "github" }
+        { "href": "https://github.com/EpicRaven/dappy", "label": "Code", "icon": "github" }
       ]
     },
     {

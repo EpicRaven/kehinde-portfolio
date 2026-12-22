@@ -12,3 +12,4 @@ server/inbox.jsonl
 
 # Vercel local state
 .vercel/
+.vercel
