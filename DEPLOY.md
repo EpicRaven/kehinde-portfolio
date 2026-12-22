@@ -1,5 +1,13 @@
 # Deployment Notes
 
+## Live Production URL
+
+**https://kehinde-tavern.vercel.app**
+
+Deployed via Vercel CLI from the project root. The GitHub repository (https://github.com/EpicRaven/kehinde-portfolio) is connected to the Vercel project for automatic deployments on push to `main`.
+
+---
+
 The portfolio is a **fully static site** — no backend required in production. The Node server (`server/server.js`) is only for local development and the optional contact-form API.
 
 ## Local Development
@@ -41,9 +49,9 @@ The contact form uses a `fetch` call to `POST /api/contact`. If the API is unava
 3. **Publish directory:** `/` (root).
 4. Optional: To enable the contact form with Netlify Functions, add a function in `netlify/functions/contact.js` that mirrors the validation in `server/server.js`. Alternatively, use Netlify's built-in form handling by adding `netlify` attribute to the `<form>` tag.
 
-### Vercel
+### Vercel (Current Deployment)
 
-1. Install Vercel CLI: `npm i -g vercel` (or use the dashboard).
+1. Install Vercel CLI: `npm i -g vercel` (or use `npx vercel`).
 2. From the project root: `vercel --prod`.
 3. Since it's a static site, Vercel auto-detects and serves `index.html`.
 4. Optional: To enable the contact API, create an API route in `api/contact.js` mirroring the validation logic from `server/server.js`.

@@ -2,6 +2,8 @@
 
 Single-page portfolio for Kehinde Ogunrotimi, an AI Platform Engineer / Data Science undergraduate based in Oye-Ekiti, Nigeria.
 
+**Live site:** https://kehinde-tavern.vercel.app
+
 Fully static — no build step, no framework, no dependencies. Runs over `http://` (local server) and degrades gracefully over `file://`.
 
 ## Quick start
@@ -26,6 +28,7 @@ Then open the printed URL.
 | `data/content.json` | Single source of truth for copy, projects, skills, experience, socials |
 | `assets/` | favicon, og-image, resume PDF |
 | `server/server.js` | Local dev server + `/api/contact` (appends to `server/inbox.jsonl`) |
+| `vercel.json` | Vercel deployment config (static site, no build step) |
 | `tests/verify.mjs` | Zero-dependency automated checks (52 checks) |
 | `DEPLOY.md` | Static hosting + contact-form options |
 
@@ -41,7 +44,7 @@ node tests/verify.mjs
 
 ## Deployment
 
-The site is static; the Node server is only for local development and the contact form. See `DEPLOY.md` for GitHub Pages / Netlify / Vercel.
+The site is static and deployed on Vercel at **https://kehinde-tavern.vercel.app**. The GitHub repository (https://github.com/EpicRaven/kehinde-portfolio) is connected to the Vercel project — pushes to `main` trigger automatic deployments. The Node server is only for local development and the contact form. See `DEPLOY.md` for full hosting details.
 
 ## Design tone
 
