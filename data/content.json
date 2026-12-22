@@ -1,225 +1,171 @@
 {
   "meta": {
     "name": "Kehinde Ogunrotimi",
-    "handle": "EpicRaven",
     "role": "AI Platform Engineer",
-    "tagline": "I build ML systems and the platforms that run them.",
-    "subtitle": "Data Scientist \u00b7 Machine Learning Engineer \u00b7 AI Platform Engineer",
+    "description": "Kehinde Ogunrotimi — AI Platform Engineer. I build ML systems and the platforms that run them: MLOps, LLM infrastructure, and reliable production services.",
+    "resume": "assets/kehinde-ogunrotimi-resume.pdf",
     "location": "Oye-Ekiti, Nigeria",
     "email": "epicraventavern@gmail.com",
-    "phone": "+234 806 889 3162",
-    "availability": "Open to AI platform & MLOps roles"
+    "phone": "+234 806 889 3162"
   },
   "hero": {
-    "eyebrow": "AI Platform Engineer",
-    "headline": "I build ML systems \u2014 and the platforms that run them.",
-    "summary": "Data Science undergraduate with 2 years of hands-on experience building data pipelines, developer tools and applications in Python. I combine AI engineering, data science and backend skills, with growing depth in MLOps, and I work well in team builds.",
+    "summary": "Data Science undergraduate with 2 years of hands-on experience building data pipelines, developer tools and applications in Python. I combine AI engineering, data science and backend skills, with growing depth in MLOps — and I work well in team builds.",
     "stats": [
       { "value": "2+", "label": "Years hands-on" },
       { "value": "9", "label": "Shipped projects" },
-      { "value": "5", "label": "Platform domains" }
-    ],
-    "cta": { "primary": "View projects", "secondary": "Get in touch" }
-  },
-  "about": {
-    "heading": "About me",
-    "lead": "I go deep on fundamentals, then build real things.",
-    "paragraphs": [
-      "I build machine learning systems and the platforms that run them, from data and experiments through to deployed, monitored services. I'm especially interested in MLOps, LLM infrastructure, and making AI systems reliable in production.",
-      "I focus on understanding how tools work and where they fit in a system, then build with AI assistance for the boilerplate. I go deep on the fundamentals \u2014 Python, Linux, Git, Docker, SQL, ML evaluation, debugging \u2014 and learn everything else by building real projects.",
-      "Currently working on kenv, a tool that runs local projects on disposable Kaggle CPU/GPU kernels. Learning MLOps (MLflow, DVC, DagsHub), PyTorch, LLM tooling and Kubernetes."
-    ],
-    "principles": [
-      { "icon": "compass", "title": "Fundamentals first", "text": "Understand the tool and where it sits in the system before reaching for it." },
-      { "icon": "shield", "title": "Reliable by default", "text": "Monitor, evaluate and version everything \u2014 not just the happy path." },
-      { "icon": "cube", "title": "One sentence rule", "text": "Never run what I can't explain in one sentence." }
+      { "value": "Oye-Ekiti, Nigeria", "label": "Based in" }
     ]
   },
-  "skills": {
-    "heading": "Core stack",
-    "lead": "The tools I reach for, grouped by where they sit in the platform.",
-    "groups": [
-      {
-        "title": "AI Engineering",
-        "icon": "sparkles",
-        "items": ["LLM applications", "RAG", "AI & coding agents", "Ollama model serving", "AI-assisted analytics"]
-      },
-      {
-        "title": "Data Science & ML",
-        "icon": "chart",
-        "items": ["Pandas", "NumPy", "scikit-learn", "Data cleaning & validation", "Exploratory data analysis", "Synthetic data (SDV)", "Data visualization"]
-      },
-      {
-        "title": "MLOps",
-        "icon": "gear",
-        "items": ["MLflow", "DVC", "DagsHub", "Experiment versioning", "Remote CPU/GPU compute"]
-      },
-      {
-        "title": "Backend & Data",
-        "icon": "server",
-        "items": ["FastAPI", "REST APIs", "PostgreSQL", "Supabase", "Firebase", "Paystack integration"]
-      },
-      {
-        "title": "Languages & Tools",
-        "icon": "terminal",
-        "items": ["Python", "SQL", "Bash", "Docker", "Linux", "Git", "GitHub", "Streamlit", "React"]
-      },
-      {
-        "title": "Learning",
-        "icon": "book",
-        "items": ["PyTorch", "Kubernetes", "LLM tooling", "Helm", "Terraform"]
-      }
-    ],
-    "icons": [
-      { "slug": "python", "label": "Python" },
-      { "slug": "pytorch", "label": "PyTorch" },
-      { "slug": "sklearn", "label": "scikit-learn" },
-      { "slug": "pandas", "label": "pandas" },
-      { "slug": "numpy", "label": "NumPy" },
-      { "slug": "fastapi", "label": "FastAPI" },
-      { "slug": "postgres", "label": "PostgreSQL" },
-      { "slug": "supabase", "label": "Supabase" },
-      { "slug": "redis", "label": "Redis" },
-      { "slug": "docker", "label": "Docker" },
-      { "slug": "kubernetes", "label": "Kubernetes" },
-      { "slug": "linux", "label": "Linux" },
-      { "slug": "git", "label": "Git" },
-      { "slug": "github", "label": "GitHub" },
-      { "slug": "githubactions", "label": "GitHub Actions" },
-      { "slug": "terraform", "label": "Terraform" },
-      { "slug": "grafana", "label": "Grafana" },
-      { "slug": "prometheus", "label": "Prometheus" }
-    ]
-  },
-  "projects": {
-    "heading": "Selected projects",
-    "lead": "Things I built to learn how things work \u2014 and to be used.",
-    "items": [
-      {
-        "name": "kenv",
-        "year": "2026",
-        "featured": true,
-        "blurb": "A command-line tool that runs local projects on disposable Kaggle CPU/GPU kernels, syncs results and deletes each kernel afterwards.",
-        "tags": ["Python", "React", "Kaggle", "Ollama"],
-        "highlights": [
-          "Disposable remote CPU/GPU compute on demand",
-          "Experiment versioning and secret scanning",
-          "Local dashboard plus Ollama model serving"
-        ],
-        "link": "https://github.com/EpicRaven/kenv"
-      },
-      {
-        "name": "Dappy",
-        "year": "2026",
-        "featured": false,
-        "blurb": "A synthetic data generator using CTGAN, TVAE and Gaussian Copula models, with quality, leakage and privacy checks.",
-        "tags": ["Python", "SDV", "Streamlit"],
-        "highlights": [
-          "Three generative model families behind one UI",
-          "Leakage and privacy validation before export",
-          "Quality scoring on generated datasets"
-        ],
-        "link": "https://github.com/EpicRaven"
-      },
-      {
-        "name": "TunaFold",
-        "year": "2025",
-        "featured": false,
-        "blurb": "A local dashboard to create, run, inspect and back up PostgreSQL instances.",
-        "tags": ["FastAPI", "PostgreSQL", "Docker"],
-        "highlights": [
-          "Spin up and inspect Postgres instances locally",
-          "One-click backups and restore points",
-          "REST API behind a Streamlit-style dashboard"
-        ],
-        "link": "https://github.com/EpicRaven/tunafold-pro"
-      },
-      {
-        "name": "InsightForge",
-        "year": "2026",
-        "featured": false,
-        "blurb": "An analytics dashboard with guided data cleaning, exploratory analysis, AI-assisted insights and chat.",
-        "tags": ["Streamlit", "Python", "LLM"],
-        "highlights": [
-          "Guided cleaning with validation steps",
-          "Automatic exploratory analysis",
-          "Chat with your dataset for insights"
-        ],
-        "link": "https://github.com/EpicRaven"
-      },
-      {
-        "name": "Student Results Management System",
-        "year": "2025",
-        "featured": false,
-        "blurb": "An application for managing student records, results and courses.",
-        "tags": ["Streamlit", "Supabase"],
-        "highlights": [
-          "Records, results and course management",
-          "Authentication and role-based access",
-          "Backed by Supabase"
-        ],
-        "link": "https://github.com/EpicRaven"
-      },
-      {
-        "name": "Department Dues & Payments",
-        "year": "2025",
-        "featured": false,
-        "blurb": "Payment collection and tracking apps with authentication and admin workflows.",
-        "tags": ["Python", "Paystack", "Firebase"],
-        "highlights": [
-          "Paystack payment collection",
-          "Admin dashboards and reconciliation",
-          "Auth and audit trail"
-        ],
-        "link": "https://github.com/EpicRaven"
-      }
-    ],
-    "collaborative": [
-      { "name": "AgriVision", "note": "Team project", "text": "Collaborated as a member of the project team." },
-      { "name": "AI scam detection app", "note": "Team project", "text": "Building scam detection for elderly smartphone users." },
-      { "name": "AI chat application", "note": "Team project", "text": "Organising the team into MLOps engineering (models, tokens) and cloud engineering (application, auth, payments, interface)." }
-    ]
-  },
-  "experience": {
-    "heading": "Experience & education",
-    "lead": "Where I've worked and what I'm studying.",
-    "items": [
-      {
-        "title": "Data Support Assistant (Freelance)",
-        "org": "Federal University of Oye-Ekiti",
-        "period": "01/2026 \u2014 Present",
-        "type": "work",
-        "points": [
-          "Organize data and produce reports that support team decisions.",
-          "Manage documentation, schedules and follow-ups in Google Workspace.",
-          "Coordinate meetings and communication between students and faculty, handling confidential documents."
-        ]
-      },
-      {
-        "title": "B.Sc. Data Science",
-        "org": "Federal University of Oye-Ekiti",
-        "period": "Expected 08/2029",
-        "type": "education",
-        "points": [
-          "Coursework across statistics, machine learning and data engineering.",
-          "Lead a data science study group covering Python, statistics and machine learning."
-        ]
-      }
-    ],
-    "leadership": {
-      "title": "Leadership",
-      "text": "Lead a data science study group covering Python, statistics and machine learning."
+  "skillGroups": [
+    {
+      "id": "ai-engineering",
+      "title": "AI Engineering",
+      "icon": "layers",
+      "summary": "LLM applications wired into real workflows, from retrieval to agents.",
+      "tools": ["LLM applications", "RAG", "AI & coding agents", "Ollama model serving", "AI-assisted analytics"]
+    },
+    {
+      "id": "data-science-ml",
+      "title": "Data Science & ML",
+      "icon": "chart",
+      "summary": "Clean data in, evaluated models out — with the numbers to prove it.",
+      "tools": ["Pandas", "NumPy", "scikit-learn", "Data cleaning & validation", "Exploratory data analysis", "Synthetic data (SDV)", "Data visualization"]
+    },
+    {
+      "id": "mlops",
+      "title": "MLOps",
+      "icon": "gear",
+      "summary": "Reproducible experiments and remote compute that cleans up after itself.",
+      "tools": ["MLflow", "DVC", "DagsHub", "Experiment versioning", "Remote CPU/GPU compute"]
+    },
+    {
+      "id": "backend-data",
+      "title": "Backend & Data",
+      "icon": "server",
+      "summary": "APIs, storage and payments that hold up outside of a notebook.",
+      "tools": ["FastAPI", "REST APIs", "PostgreSQL", "Supabase", "Firebase", "Paystack integration"]
+    },
+    {
+      "id": "languages-tools",
+      "title": "Languages & Tools",
+      "icon": "terminal",
+      "summary": "The everyday kit: scripting, containers, version control, interfaces.",
+      "tools": ["Python", "SQL", "Bash", "Docker", "Linux", "Git", "GitHub", "Streamlit", "React"]
+    },
+    {
+      "id": "learning",
+      "title": "Learning",
+      "icon": "book",
+      "summary": "What's on the workbench right now.",
+      "tools": ["PyTorch", "Kubernetes", "LLM tooling", "Helm", "Terraform"]
     }
-  },
-  "contact": {
-    "heading": "Let's build something",
-    "lead": "Have a platform to build, a model to ship, or a team to join? Send a note.",
-    "formNote": "This form posts to the local API and saves your message. No third-party tracking."
+  ],
+  "projects": [
+    {
+      "name": "kenv",
+      "featured": true,
+      "status": "Active · 2026",
+      "tagline": "Runs local projects on disposable Kaggle CPU/GPU kernels",
+      "description": "A command-line tool that runs local projects on disposable Kaggle CPU/GPU kernels, syncs results and deletes each kernel afterwards.",
+      "highlights": [
+        "Disposable remote CPU/GPU compute on demand",
+        "Experiment versioning and secret scanning",
+        "Local dashboard plus Ollama model serving"
+      ],
+      "tech": ["Python", "React", "Kaggle", "Ollama"],
+      "links": [
+        { "href": "https://github.com/EpicRaven/kenv", "label": "View on GitHub", "icon": "github", "primary": true }
+      ]
+    },
+    {
+      "name": "Dappy",
+      "featured": false,
+      "tagline": "Synthetic data you can trust before you ship it",
+      "description": "A synthetic data generator using CTGAN, TVAE and Gaussian Copula models, with quality, leakage and privacy checks.",
+      "tech": ["Python", "SDV", "Streamlit"],
+      "links": [
+        { "href": "https://github.com/EpicRaven", "label": "Code", "icon": "github" }
+      ]
+    },
+    {
+      "name": "TunaFold",
+      "featured": false,
+      "tagline": "Local PostgreSQL instances, one dashboard",
+      "description": "A local dashboard to create, run, inspect and back up PostgreSQL instances.",
+      "tech": ["FastAPI", "PostgreSQL", "Docker"],
+      "links": [
+        { "href": "https://github.com/EpicRaven/tunafold-pro", "label": "Code", "icon": "github" }
+      ]
+    },
+    {
+      "name": "InsightForge",
+      "featured": false,
+      "tagline": "Analytics with an AI copilot built in",
+      "description": "An analytics dashboard with guided data cleaning, exploratory analysis, AI-assisted insights and chat.",
+      "tech": ["Streamlit", "Python", "LLM"],
+      "links": [
+        { "href": "https://github.com/EpicRaven", "label": "Code", "icon": "github" }
+      ]
+    },
+    {
+      "name": "Student Results Management System",
+      "featured": false,
+      "tagline": "Records, results and courses in one place",
+      "description": "An application for managing student records, results and courses, with authentication and role-based access.",
+      "tech": ["Streamlit", "Supabase"],
+      "links": [
+        { "href": "https://github.com/EpicRaven", "label": "Code", "icon": "github" }
+      ]
+    },
+    {
+      "name": "Department Dues & Payments",
+      "featured": false,
+      "tagline": "Payment collection with admin workflows",
+      "description": "Payment collection and tracking apps with authentication, admin dashboards and an audit trail.",
+      "tech": ["Python", "Paystack", "Firebase"],
+      "links": [
+        { "href": "https://github.com/EpicRaven", "label": "Code", "icon": "github" }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "title": "Data Support Assistant (Freelance)",
+      "org": "Federal University of Oye-Ekiti",
+      "date": "01/2026 — Present",
+      "icon": "briefcase",
+      "points": [
+        "Organize data and produce reports that support team decisions.",
+        "Manage documentation, schedules and follow-ups in Google Workspace.",
+        "Coordinate meetings and communication between students and faculty, handling confidential documents."
+      ]
+    },
+    {
+      "title": "B.Sc. Data Science",
+      "org": "Federal University of Oye-Ekiti",
+      "date": "Expected 08/2029",
+      "icon": "cap",
+      "points": [
+        "Coursework across statistics, machine learning and data engineering.",
+        "Lead a data science study group covering Python, statistics and machine learning."
+      ]
+    }
+  ],
+  "learning": {
+    "done": ["Python · Linux · Git", "Docker & SQL", "ML evaluation & debugging"],
+    "inProgress": ["MLflow · DVC · DagsHub", "PyTorch", "LLM tooling", "Kubernetes · Helm · Terraform"]
   },
   "socials": [
-    { "label": "GitHub", "icon": "github", "url": "https://github.com/EpicRaven" },
-    { "label": "Kaggle", "icon": "kaggle", "url": "https://kaggle.com/epicraven" },
-    { "label": "X / Twitter", "icon": "twitter", "url": "https://twitter.com/jeremyjohn_" },
-    { "label": "Email", "icon": "mail", "url": "mailto:epicraventavern@gmail.com" }
-  ]
+    { "label": "GitHub", "icon": "github", "url": "https://github.com/EpicRaven", "handle": "EpicRaven" },
+    { "label": "Kaggle", "icon": "kaggle", "url": "https://kaggle.com/epicraven", "handle": "epicraven" },
+    { "label": "X / Twitter", "icon": "twitter", "url": "https://twitter.com/jeremyjohn_", "handle": "jeremyjohn_" },
+    { "label": "Email", "icon": "mail", "url": "mailto:epicraventavern@gmail.com", "handle": "epicraventavern@gmail.com" }
+  ],
+  "contact": {
+    "heading": "Let's build something",
+    "blurb": "Have a platform to build, a model to ship, or a team to join? Send a note."
+  },
+  "footer": {
+    "note": "I build ML systems and the platforms that run them — MLOps, LLM infrastructure and reliable production services."
+  }
 }

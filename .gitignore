@@ -5,15 +5,10 @@
 node_modules/
 
 # Backup files
-main.js.bak
 *.bak
 
-# Local contact form inbox (contains user-submitted messages)
+# Local contact form inbox
 server/inbox.jsonl
 
-# Workspace internals — not part of the deliverable
-.cache/
-.config/
-.npm/
-.skills/
-uploads/
+# Vercel local state
+.vercel/

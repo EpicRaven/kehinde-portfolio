@@ -361,6 +361,96 @@
   }
 
   /* ---------------------------------------------------------------------
+     8b. Portrait 3D hover — pointer-tracked lean, spring back on leave
+     ---------------------------------------------------------------------
+     CSS alone already gives the portrait a hover lift. This only ADDS the
+     pointer-tracked lean, and only on devices that really hover with a fine
+     pointer. Touch devices and reduced-motion users never reach the handler,
+     so no sticky tilt state can survive a tap.
+     The pointer is tracked on the flat .portrait__tilt hit area, never on the
+     rotating frame, so the frame's edges can't slip out from under the cursor.
+     Nothing here is focusable or focus-dependent: keyboard users are untouched.
+     --------------------------------------------------------------------- */
+  function initPortraitTilt() {
+    var wraps = $$(".portrait__tilt");
+    if (!wraps.length) return;
+
+    // Gate on the REAL pointer type per event rather than on a media query:
+    // some desktop browsers misreport (hover: none) and would silently lose
+    // the effect. Touch pointers are ignored outright, so a tap can never
+    // leave a sticky tilt behind. Reduced motion always wins.
+    var active = function (event) {
+      return !reduced() && !!event && event.pointerType !== "touch";
+    };
+
+    function flatten(frame) {
+      frame.classList.remove("is-tilting");
+      frame.style.removeProperty("--tilt-rx");
+      frame.style.removeProperty("--tilt-ry");
+      frame.style.removeProperty("--tilt-gx");
+      frame.style.removeProperty("--tilt-gy");
+    }
+
+    wraps.forEach(function (wrap) {
+      var frame = $(".portrait__frame", wrap);
+      if (!frame) return;
+
+      var frameId = null;
+      var maxX = 4.5;
+      var maxY = 5.5;
+
+      function readLimits() {
+        var cs = window.getComputedStyle(frame);
+        var x = parseFloat(cs.getPropertyValue("--tilt-max-x"));
+        var y = parseFloat(cs.getPropertyValue("--tilt-max-y"));
+        if (isFinite(x) && x > 0) maxX = x;
+        if (isFinite(y) && y > 0) maxY = y;
+      }
+
+      function onMove(event) {
+        if (!active(event)) { flatten(frame); return; }
+        var rect = wrap.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        var px = (event.clientX - rect.left) / rect.width;
+        var py = (event.clientY - rect.top) / rect.height;
+        px = Math.min(1, Math.max(0, px));
+        py = Math.min(1, Math.max(0, py));
+
+        if (frameId) window.cancelAnimationFrame(frameId);
+        frameId = window.requestAnimationFrame(function () {
+          frame.classList.add("is-tilting");
+          // rotateY follows the pointer's X, rotateX follows its Y (inverted)
+          frame.style.setProperty("--tilt-ry", ((px - 0.5) * 2 * maxY).toFixed(2) + "deg");
+          frame.style.setProperty("--tilt-rx", ((0.5 - py) * 2 * maxX).toFixed(2) + "deg");
+          frame.style.setProperty("--tilt-gx", (px * 100).toFixed(1) + "%");
+          frame.style.setProperty("--tilt-gy", (py * 100).toFixed(1) + "%");
+        });
+      }
+
+      function onLeave() {
+        if (frameId) window.cancelAnimationFrame(frameId);
+        frameId = null;
+        // Removing the class swaps back to the longer spring-back transition.
+        flatten(frame);
+      }
+
+      wrap.addEventListener("pointerenter", readLimits);
+      wrap.addEventListener("pointermove", onMove);
+      wrap.addEventListener("pointerleave", onLeave);
+      // Never leave a tilt stuck on if the pointer is cancelled or the tab blurs.
+      wrap.addEventListener("pointercancel", onLeave);
+      window.addEventListener("blur", onLeave);
+
+      if (motionQuery && motionQuery.addEventListener) {
+        motionQuery.addEventListener("change", function () {
+          if (reduced()) onLeave();
+        });
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------------
      9. Graceful fallback for external images (icons, GitHub cards)
      --------------------------------------------------------------------- */
   function initImageFallbacks() {
@@ -804,6 +894,7 @@
     setupReveal();
     initMagnetic();
     initCounters();
+    initPortraitTilt();
     initContactForm(data.contact);
   }
 
@@ -843,6 +934,7 @@
     setupReveal();
     initCounters();
     initMagnetic();
+    initPortraitTilt();
     initContactForm(null);
     loadContent();
   }

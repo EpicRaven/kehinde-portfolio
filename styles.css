@@ -38,6 +38,15 @@
   --shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.9);
   --shadow-glow: 0 1px 2px rgba(0, 0, 0, 0.28);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 3D portrait hover: a short, damped lean (never a gimmicky spin) */
+  --tilt-perspective: 900px;
+  --tilt-max-x: 4.5deg;
+  --tilt-max-y: 5.5deg;
+  --tilt-scale: 1.018;
+  --tilt-follow: 260ms;
+  --tilt-return: 700ms;
+  --tilt-ease-in: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --tilt-ease-return: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 72px;
 
   /* Fonts (system stack: zero network requests, works offline) */
@@ -473,9 +482,13 @@ button {
   transform: rotate(-6deg) scale(1.04);
 }
 
-.brand__glyph {
-  width: 26px;
-  height: 26px;
+.brand__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 12px;
 }
 
 .brand__text {
@@ -696,13 +709,74 @@ button {
   max-width: 312px;
 }
 
+/* Flat hit area. It never transforms, so the tilting frame underneath it
+   can't rotate its own edges out from under the pointer (no hover flicker). */
+.portrait__tilt {
+  display: block;
+  perspective: var(--tilt-perspective);
+  perspective-origin: 50% 45%;
+}
+
+/* The frame is the element that actually leans. At rest it is flat, so with
+   CSS alone (hover, no JS) it still reads as a gentle lift. JS upgrades this
+   to a pointer-tracked lean; both share the same transition + easing. */
 .portrait__frame {
   display: block;
+  position: relative;
   padding: 6px;
   border-radius: var(--radius);
   border: 1px solid var(--border-strong);
   background: var(--surface-solid);
   box-shadow: var(--shadow-glow);
+  transform:
+    rotateX(var(--tilt-rx, 0deg))
+    rotateY(var(--tilt-ry, 0deg))
+    scale(var(--tilt-s, 1));
+  transform-style: preserve-3d;
+  transition:
+    transform var(--tilt-return) var(--tilt-ease-return),
+    box-shadow var(--tilt-return) var(--tilt-ease-return),
+    border-color var(--tilt-return) var(--tilt-ease-return);
+}
+
+/* Tactile depth: while hovered the frame lifts off the page a little. */
+.portrait__tilt:hover .portrait__frame,
+.portrait__frame.is-tilting {
+  --tilt-s: var(--tilt-scale);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.34),
+    0 22px 46px -26px rgba(0, 0, 0, 0.95),
+    0 40px 70px -48px rgba(0, 0, 0, 0.8);
+}
+
+/* While the pointer moves, track it 1:1 with a shorter, snappier ease.
+   On leave the class is removed and the longer spring-back takes over. */
+.portrait__frame.is-tilting {
+  transition:
+    transform var(--tilt-follow) var(--tilt-ease-in),
+    box-shadow var(--tilt-return) var(--tilt-ease-return),
+    border-color var(--tilt-return) var(--tilt-ease-return);
+}
+
+/* A very faint sheen that travels with the pointer. Screen blend so it only
+   ever lightens; kept low so the photo stays readable. */
+.portrait__sheen {
+  position: absolute;
+  inset: 6px;
+  border-radius: calc(var(--radius) - 7px);
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle 120px at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
+      rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 78%);
+  transition: opacity var(--tilt-return) var(--tilt-ease-return);
+}
+
+.portrait__tilt:hover .portrait__sheen,
+.portrait__frame.is-tilting .portrait__sheen {
+  opacity: 1;
 }
 
 .portrait__img {
@@ -1690,7 +1764,7 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   19. Scroll reveal + tilt
+   19. Scroll reveal
    -------------------------------------------------------------------------- */
 /* Content is only hidden once JS has confirmed it can reveal it (html.js),
    so the page is fully readable with JavaScript disabled. */
@@ -1701,18 +1775,12 @@ button {
 
 .js .reveal {
   opacity: 0;
-  will-change: opacity, transform;
-}
-
-.js .reveal:not(.tilt) {
   transform: translateY(26px) scale(0.985);
+  will-change: opacity, transform;
 }
 
 .js .reveal.is-visible {
   opacity: 1;
-}
-
-.js .reveal.is-visible {
   transform: none;
 }
 
@@ -1731,15 +1799,6 @@ button {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
   }
 }
 
@@ -1955,14 +2014,6 @@ button {
   }
 }
 
-/* Touch / no-hover devices: don't reserve 3D transforms */
-@media (hover: none) {
-  .tilt,
-  .tilt:hover {
-    transform: none;
-  }
-}
-
 /* --------------------------------------------------------------------------
    22. Reduced motion — respect the user's preference
    -------------------------------------------------------------------------- */
@@ -1988,6 +2039,23 @@ button {
     transform: none !important;
   }
 
+  /* Portrait 3D hover: no perspective, no rotation, no scale. The frame
+     keeps its resting shadow so the hover still gives a small tells. */
+  .portrait__tilt {
+    perspective: none;
+  }
+
+  .portrait__tilt:hover .portrait__frame,
+  .portrait__frame,
+  .portrait__frame.is-tilting {
+    --tilt-s: 1;
+    transform: none !important;
+  }
+
+  .portrait__sheen {
+    display: none;
+  }
+
   .js .reveal,
   .reveal {
     opacity: 1 !important;
@@ -2008,5 +2076,20 @@ button {
   
   .hero__scroll {
     display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   23. Touch devices — no sticky :hover after a tap
+   -------------------------------------------------------------------------- */
+@media (hover: none) {
+  .portrait__tilt:hover .portrait__frame {
+    --tilt-s: 1;
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .portrait__tilt:hover .portrait__sheen {
+    opacity: 0;
   }
 }
