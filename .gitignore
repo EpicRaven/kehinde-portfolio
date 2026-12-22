@@ -1,8 +1,15 @@
-# Local contact form inbox (contains user-submitted messages)
-server/inbox.jsonl
+# macOS
+.DS_Store
 
 # Node
 node_modules/
+
+# Backup files
+main.js.bak
+*.bak
+
+# Local contact form inbox (contains user-submitted messages)
+server/inbox.jsonl
 
 # Workspace internals — not part of the deliverable
 .cache/
